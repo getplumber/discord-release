@@ -1,20 +1,20 @@
 {
-  "name": "@getplumber/actions",
-  "description": "GitHub Actions shared by the Plumber repositories",
+  "name": "@getplumber/discord-release",
+  "description": "GitHub Action that announces a release on Discord",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "license": "MPL-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/getplumber/actions.git"
+    "url": "git+https://github.com/getplumber/discord-release.git"
   },
   "engines": {
     "node": ">=24"
   },
   "scripts": {
     "build": "rollup --config rollup.config.js",
-    "test": "node --test \"*/test/*.test.js\""
+    "test": "node --test \"test/*.test.js\""
   },
   "dependencies": {
     "@actions/core": "^3.0.1"

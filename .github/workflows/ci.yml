@@ -45,8 +45,8 @@ jobs:
             exit 1
           fi
 
-  discord-release:
-    name: Run discord-release
+  action:
+    name: Run the action
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -58,7 +58,7 @@ jobs:
           persist-credentials: false
 
       - name: Run without a webhook
-        uses: ./discord-release
+        uses: ./
         with:
           version: 1.2.3
           notes: |
