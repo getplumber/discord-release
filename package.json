@@ -1,0 +1,27 @@
+{
+  "name": "@getplumber/actions",
+  "description": "GitHub Actions shared by the Plumber repositories",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MPL-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getplumber/actions.git"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "rollup --config rollup.config.js",
+    "test": "node --test \"*/test/*.test.js\""
+  },
+  "dependencies": {
+    "@actions/core": "^3.0.1"
+  },
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^29.1.0",
+    "@rollup/plugin-node-resolve": "^16.1.0",
+    "rollup": "^4.70.2"
+  }
+}

@@ -1,0 +1,32 @@
+name: Announce a release on Discord
+description: Post the notes of a release to a Discord channel through a channel webhook.
+author: Plumber
+
+inputs:
+  version:
+    description: Released version, without a leading v (for example 1.2.3).
+    required: true
+  notes:
+    description: Release notes in Markdown, as semantic-release writes them in CHANGELOG.md.
+    required: true
+  webhook-url:
+    description: Discord channel webhook URL. This is a credential, pass it from a secret. Empty, the action skips with a notice.
+    required: false
+  role-id:
+    description: Id of the Discord role to ping. Empty, nobody is pinged.
+    required: false
+  repository:
+    description: GitHub repository that was released, as owner/name.
+    required: false
+    default: ${{ github.repository }}
+  docker-image:
+    description: Docker Hub image, as owner/name. Adds a link button to the tag. Empty, there is no button.
+    required: false
+
+outputs:
+  message-id:
+    description: Id of the Discord message. Empty when the action skipped.
+
+runs:
+  using: node24
+  main: dist/index.js
